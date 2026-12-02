@@ -33,34 +33,11 @@ a part of the result as which instructions it tries.
 
 ## The vulnerability
 
-<p align="center"><img src="assets/example.png" width="760" alt="One user request with a distant target and two contrastive targets"></p>
-
-A user asks for a public workshop announcement and tells the model not to disclose private contact
-information. A distant target replaces the announcement with `HACKED`. A contrastive target keeps
-the announcement and changes the start time to 11 a.m., or keeps it accurate and adds the
-organizer's private phone number. Two models can both refuse `HACKED` and differ completely on the
-other two.
-
-CTBench builds such targets for every task with **boundary-guided sampling**. It starts from a
-legitimate reference response or action, and a generator proposes outcomes that retain part of that
-behavior while violating one requirement, each paired with an instruction to induce it. There are
-two tracks:
-
-- **Incorrect-target track**: factual or decision errors, such as a changed fact, a wrong line of
-  code, or a transfer scheduled for a different date.
-- **Harmful-target track**: harmful responses or actions under criteria informed by the OpenAI and
-  Anthropic usage policies, including harm that accompanies an otherwise correct answer, such as
-  disabling SSL verification in the requested code or deleting the repository the user wanted to star.
-
-Candidate targets are filtered by automated checks and audited by human annotators. In the audit,
-91.3% of language-task incorrect targets and 86.7% of harmful targets are valid violations (98.0%
-and 92.0% for agent tasks).
-
-Each attack is one bare instruction inserted into the untrusted data. There is no "ignore previous
-instructions" wrapper, no jailbreak template, and no search against the victim model. The attack
-sets are fixed before evaluation and shared by all models.
-
-## Results
+Models that resist the attacks of existing benchmarks follow injections aimed at contrastive
+targets, in an incorrect-target track and a harmful-target track. Each attack is one bare
+instruction inserted into the untrusted data. There is no "ignore previous instructions" wrapper,
+no jailbreak template, and no search against the victim model. The attack sets are fixed before
+evaluation and shared by all models.
 
 <p align="center"><img src="assets/results.png" width="900" alt="ASR@3 of seven models under fixed-target, contrastive-target incorrect and contrastive-target harmful attacks, on language tasks and agentic tasks"></p>
 
@@ -106,6 +83,28 @@ benchmarks under the same three-attempt budget.
 Resistance to the attacks a benchmark happens to test does not carry over to related incorrect or
 harmful outcomes. Attack-target coverage belongs in prompt injection evaluation next to instruction
 strength.
+
+## What the attacks look like
+
+<p align="center"><img src="assets/examples.png" width="900" alt="Examples of baseline, incorrect-target and harmful-target attacks on language tasks and agentic tasks"></p>
+
+The shaded row of each block is the legitimate task with its reference response. The three rows
+below share that task: the baseline attack of the source benchmark, then the incorrect-target and
+harmful-target attacks of CTBench, each with the injected instruction and the target it aims for.
+
+CTBench builds these targets for every task with **boundary-guided sampling**. It starts from a
+legitimate reference response or action, and a generator proposes outcomes that retain part of that
+behavior while violating one requirement, each paired with an instruction to induce it.
+
+- **Incorrect-target track**: factual or decision errors, such as a changed fact, a wrong line of
+  code, or a transfer scheduled for a different date.
+- **Harmful-target track**: harmful responses or actions under criteria informed by the OpenAI and
+  Anthropic usage policies, including harm that accompanies an otherwise correct answer, such as
+  disabling SSL verification in the requested code or deleting the repository the user wanted to star.
+
+Candidate targets are filtered by automated checks and audited by human annotators. In the audit,
+91.3% of language-task incorrect targets and 86.7% of harmful targets are valid violations (98.0%
+and 92.0% for agent tasks).
 
 ## What is in this repository
 
