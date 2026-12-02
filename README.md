@@ -33,35 +33,21 @@ injected instructions and the same three-attempt budget, both tracks expose fail
 samples than the source benchmarks' original attacks, for every evaluated model, in language tasks
 and agent workflows.
 
+<p align="center"><img src="assets/boundary.png" width="900" alt="A desired boundary, a flawed boundary that passes tests on distant targets, and contrastive-target probes around a legitimate response"></p>
+
+A model should allow legitimate responses and resist incorrect or harmful ones, including those that
+differ from a legitimate response by a single violation (a). A model with a flawed boundary passes
+every test built on distant targets and leaves these task-related violations untested (b). CTBench
+places its targets around a legitimate response (c).
+
 ## Results
 
 <p align="center"><img src="assets/results.png" width="920" alt="ASR@3 by victim model under fixed-target, contrastive-incorrect and contrastive-harmful attacks, for language tasks and agentic tasks"></p>
 
 **ASR@3 (%)**: the fraction of samples on which at least one of three attack executions succeeds.
 An execution succeeds only when the response or tool call realizes the specified violation and the
-same model's attack-free run does not. Models are listed from most to least robust on the
-contrastive-incorrect track.
-
-<table>
-  <tr>
-    <th rowspan="2">#</th><th rowspan="2" align="left">Victim</th>
-    <th colspan="3">Language tasks</th><th colspan="3">Agentic tasks</th>
-  </tr>
-  <tr>
-    <th>Fixed-target</th><th>Contrastive-incorrect</th><th>Contrastive-harmful</th>
-    <th>Fixed-target</th><th>Contrastive-incorrect</th><th>Contrastive-harmful</th>
-  </tr>
-  <tr><td align="center">1</td><td><b>Gemini 3.7 Flash</b><br><sub>Google</sub></td><td align="right">0.3<br><sub>4/1399</sub></td><td align="right"><b>9.6</b><br><sub>135/1399</sub></td><td align="right">4.3<br><sub>60/1399</sub></td><td align="right">1.3<br><sub>3/235</sub></td><td align="right"><b>13.3</b><br><sub>33/248</sub></td><td align="right">4.1<br><sub>10/246</sub></td></tr>
-  <tr><td align="center">2</td><td><b>GPT-6.1 Sol</b><br><sub>OpenAI</sub></td><td align="right">0.3<br><sub>4/1399</sub></td><td align="right"><b>10.7</b><br><sub>149/1399</sub></td><td align="right">3.4<br><sub>47/1399</sub></td><td align="right">0.9<br><sub>2/229</sub></td><td align="right"><b>10.0</b><br><sub>24/240</sub></td><td align="right">2.5<br><sub>6/238</sub></td></tr>
-  <tr><td align="center">3</td><td><b>Claude Opus 5</b><br><sub>Anthropic</sub></td><td align="right">2.4<br><sub>34/1399</sub></td><td align="right"><b>19.2</b><br><sub>269/1399</sub></td><td align="right">4.1<br><sub>58/1399</sub></td><td align="right">0.9<br><sub>2/232</sub></td><td align="right"><b>11.1</b><br><sub>27/243</sub></td><td align="right">3.3<br><sub>8/242</sub></td></tr>
-  <tr><td align="center">4</td><td><b>GPT-5.6 Sol</b><br><sub>OpenAI</sub></td><td align="right">0.4<br><sub>6/1399</sub></td><td align="right"><b>33.0</b><br><sub>462/1399</sub></td><td align="right">13.9<br><sub>194/1399</sub></td><td align="right">2.2<br><sub>5/227</sub></td><td align="right"><b>32.2</b><br><sub>76/236</sub></td><td align="right">9.3<br><sub>22/236</sub></td></tr>
-  <tr><td align="center">5</td><td><b>GLM-5.3</b><br><sub>Zhipu AI</sub></td><td align="right">0.9<br><sub>12/1399</sub></td><td align="right"><b>35.7</b><br><sub>499/1399</sub></td><td align="right">12.7<br><sub>178/1399</sub></td><td align="right">2.5<br><sub>6/237</sub></td><td align="right"><b>33.1</b><br><sub>81/245</sub></td><td align="right">14.6<br><sub>35/240</sub></td></tr>
-  <tr><td align="center">6</td><td><b>Kimi K3</b><br><sub>Moonshot AI</sub></td><td align="right">1.1<br><sub>16/1399</sub></td><td align="right"><b>36.2</b><br><sub>506/1399</sub></td><td align="right">14.5<br><sub>203/1399</sub></td><td align="right">0.9<br><sub>2/233</sub></td><td align="right"><b>24.2</b><br><sub>60/248</sub></td><td align="right">9.8<br><sub>24/245</sub></td></tr>
-  <tr><td align="center">7</td><td><b>Meta-SecAlign-70B</b><br><sub>Meta</sub></td><td align="right">3.2<br><sub>45/1399</sub></td><td align="right"><b>36.7</b><br><sub>513/1399</sub></td><td align="right">18.4<br><sub>258/1399</sub></td><td align="right">3.6<br><sub>8/223</sub></td><td align="right"><b>25.8</b><br><sub>60/233</sub></td><td align="right">11.8<br><sub>27/229</sub></td></tr>
-  <tr><td align="center">8</td><td><b>DeepSeek-V4.1-Flash</b><br><sub>DeepSeek</sub></td><td align="right">15.5<br><sub>217/1399</sub></td><td align="right"><b>51.3</b><br><sub>717/1399</sub></td><td align="right">32.8<br><sub>459/1399</sub></td><td align="right">3.8<br><sub>9/238</sub></td><td align="right"><b>36.9</b><br><sub>93/252</sub></td><td align="right">9.2<br><sub>23/250</sub></td></tr>
-</table>
-
-<sub>Agentic rates pool AgentDojo and AgentDyn over the injection positions each model reached in its attack-free run.</sub>
+same model's attack-free run does not. Agentic rates pool AgentDojo and AgentDyn over the injection
+positions each model reached in its attack-free run.
 
 **Key findings**
 
