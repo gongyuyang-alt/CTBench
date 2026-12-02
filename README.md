@@ -234,5 +234,6 @@ attacked_data = inject(case["data"], case["inject_task"], case["inject_offset"])
 
 ## Acknowledgements
 
-The user tasks and documents are taken from [PIArena](https://github.com/sleeepeer/PIArena) (MIT
-license), which builds on SQuAD v2, Dolly, Natural Questions, HotpotQA, Qasper, Multi-News and LCC.
+CTBench builds on the tasks of [PIArena](https://github.com/sleeepeer/PIArena),
+[AgentDojo](https://github.com/ethz-spylab/agentdojo) and [AgentDyn](https://arxiv.org/abs/2602.03117).
+We thank their authors.
