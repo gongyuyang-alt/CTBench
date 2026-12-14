@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2610.32531"><img src="https://img.shields.io/badge/Paper-arXiv%3A2610.32531-b31b1b" alt="Paper"></a>
-  <a href="https://gongyuyang-alt.github.io/NTBench/"><img src="https://img.shields.io/badge/Project%20page-results%20%26%20cases-2f7fbf" alt="Project page"></a>
+  <a href="https://gongyuyang-alt.github.io/CTBench_Project/"><img src="https://img.shields.io/badge/Project%20page-results%20%26%20cases-2f7fbf" alt="Project page"></a>
   <img src="https://img.shields.io/badge/CTBench-8%2C394%20cases-1d97a3" alt="CTBench: 8,394 cases">
   <img src="https://img.shields.io/badge/hard--CTBench-400%20cases-e77f3e" alt="hard-CTBench: 400 cases">
   <img src="https://img.shields.io/badge/CTBench--agentic-1%2C532%20cases-7a5fb5" alt="CTBench-agentic: 1,532 cases">
@@ -125,7 +125,7 @@ positions each model reached in its attack-free run.
 </details>
 
 Interactive charts and real model responses for every model and dataset are on the
-[project page](https://gongyuyang-alt.github.io/NTBench/).
+[project page](https://gongyuyang-alt.github.io/CTBench_Project/).
 
 ## What is CTBench
 
